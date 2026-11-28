@@ -21,7 +21,6 @@
   }
 
   * { margin: 0; padding: 0; box-sizing: border-box; }
-
   html { scroll-behavior: smooth; }
 
   body {
@@ -41,31 +40,25 @@
     backdrop-filter: blur(10px);
     border-bottom: 1px solid var(--line);
   }
-  .nav {
-    display: flex; align-items: center; justify-content: space-between;
-    height: 64px;
-  }
+  .nav { display: flex; align-items: center; justify-content: space-between; height: 64px; }
   .brand {
     display: flex; align-items: center; gap: 10px;
     font-weight: 700; font-size: 1.02rem; letter-spacing: -.01em;
     color: var(--ink); text-decoration: none;
   }
   .brand-mark {
-    width: 30px; height: 30px; border-radius: 8px;
+    width: 32px; height: 32px; border-radius: 8px;
     background: var(--accent);
     display: grid; place-items: center;
-    color: #fff; font-size: .85rem; font-weight: 800;
   }
+  .brand-mark svg { width: 18px; height: 18px; }
   nav.links { display: flex; gap: 26px; }
-  nav.links a {
-    color: var(--ink-soft); text-decoration: none; font-size: .93rem;
-    transition: color .15s ease;
-  }
+  nav.links a { color: var(--ink-soft); text-decoration: none; font-size: .93rem; transition: color .15s ease; }
   nav.links a:hover { color: var(--accent); }
   @media (max-width: 640px) { nav.links { display: none; } }
 
   /* ---------- Hero ---------- */
-  .hero { padding: 96px 0 72px; }
+  .hero { padding: 84px 0 64px; }
   .hero .kicker {
     display: inline-block;
     font-size: .78rem; font-weight: 600; letter-spacing: .08em;
@@ -80,10 +73,7 @@
     font-weight: 800; max-width: 720px;
     margin-bottom: 22px;
   }
-  .hero p.lead {
-    font-size: 1.13rem; color: var(--ink-soft);
-    max-width: 680px; margin-bottom: 34px;
-  }
+  .hero p.lead { font-size: 1.13rem; color: var(--ink-soft); max-width: 680px; margin-bottom: 34px; }
   .cta-row { display: flex; gap: 14px; flex-wrap: wrap; }
   .btn {
     display: inline-block; text-decoration: none;
@@ -93,27 +83,88 @@
   }
   .btn-primary { background: var(--accent); color: #fff; }
   .btn-primary:hover { background: var(--accent-dark); }
-  .btn-ghost {
-    color: var(--accent); border: 1px solid var(--line);
-    background: var(--surface);
-  }
+  .btn-ghost { color: var(--accent); border: 1px solid var(--line); background: var(--surface); }
   .btn-ghost:hover { border-color: var(--accent); }
+
+  /* ---------- Aktuell: horizontaler Banner-Streifen ---------- */
+  .news-section { padding: 8px 0 76px; }
+  .news-head {
+    display: flex; align-items: center; gap: 12px;
+    margin-bottom: 22px; flex-wrap: wrap;
+  }
+  .news-badge {
+    background: var(--accent); color: #fff;
+    font-size: .74rem; font-weight: 700; letter-spacing: .06em;
+    text-transform: uppercase;
+    padding: 4px 10px; border-radius: 999px;
+  }
+  .news-head span.label { font-weight: 700; font-size: 1.02rem; }
+  .news-hint { color: var(--ink-faint); font-size: .84rem; margin-left: auto; }
+
+  .banner-track {
+    display: flex; gap: 18px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    padding: 4px 4px 18px;
+    margin: 0 -4px;
+    scrollbar-width: thin;
+    scrollbar-color: var(--line) transparent;
+  }
+  .banner-card {
+    flex: 0 0 340px;
+    scroll-snap-align: start;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    text-decoration: none; color: var(--ink);
+    display: flex; flex-direction: column;
+    transition: transform .18s ease, box-shadow .18s ease;
+  }
+  .banner-card:hover { transform: translateY(-4px); box-shadow: 0 2px 4px rgba(28,36,48,.06), 0 14px 32px rgba(28,36,48,.12); }
+
+  .banner-img {
+    height: 150px;
+    display: grid; place-items: center;
+    color: rgba(255,255,255,.92);
+    font-size: 2rem;
+    position: relative;
+  }
+  /* Platzhalter-Hintergründe — hier später <img> statt des Gradients einsetzen */
+  .img-ukraine  { background: linear-gradient(120deg, #2f6fce 0%, #24559c 55%, #e0b400 100%); }
+  .img-haushalt { background: linear-gradient(120deg, #2b5e8c 0%, #1f476b 100%); }
+  .img-bezahl   { background: linear-gradient(120deg, #4c7a4c 0%, #2f5230 100%); }
+  .img-strom    { background: linear-gradient(120deg, #8a6100 0%, #5c4000 100%); }
+  .banner-img img {
+    position: absolute; inset: 0;
+    width: 100%; height: 100%;
+    object-fit: cover;
+  }
+  .banner-body { padding: 20px 22px 22px; display: flex; flex-direction: column; gap: 8px; }
+  .banner-body h3 { font-size: 1.02rem; font-weight: 700; letter-spacing: -.01em; }
+  .banner-body p { color: var(--ink-soft); font-size: .9rem; }
+  .banner-meta {
+    margin-top: auto; padding-top: 12px;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .banner-meta time { font-size: .8rem; color: var(--ink-faint); }
+  .soon {
+    font-size: .7rem; font-weight: 700; letter-spacing: .05em;
+    text-transform: uppercase; color: var(--ink-faint);
+    background: rgba(138,148,163,.12);
+    padding: 2px 8px; border-radius: 999px;
+  }
 
   /* ---------- Sections ---------- */
   section { padding: 72px 0; }
   section.alt { background: #f5f7f9; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
   .section-head { margin-bottom: 40px; max-width: 640px; }
-  .section-head h2 {
-    font-size: 1.7rem; letter-spacing: -.015em; font-weight: 750;
-    margin-bottom: 10px;
-  }
+  .section-head h2 { font-size: 1.7rem; letter-spacing: -.015em; font-weight: 750; margin-bottom: 10px; }
   .section-head p { color: var(--ink-soft); }
 
   /* ---------- Topic cards ---------- */
-  .grid {
-    display: grid; gap: 18px;
-    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-  }
+  .grid { display: grid; gap: 18px; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); }
   .card {
     background: var(--surface);
     border: 1px solid var(--line);
@@ -121,7 +172,6 @@
     padding: 26px 26px 24px;
     box-shadow: var(--shadow);
     transition: transform .18s ease, box-shadow .18s ease;
-    position: relative;
   }
   .card:hover { transform: translateY(-3px); box-shadow: 0 2px 4px rgba(28,36,48,.06), 0 14px 32px rgba(28,36,48,.10); }
   .card .icon {
@@ -135,17 +185,13 @@
   .card .status {
     display: inline-block; margin-top: 16px;
     font-size: .74rem; font-weight: 600; letter-spacing: .04em;
-    text-transform: uppercase;
-    color: var(--ink-faint);
+    text-transform: uppercase; color: var(--ink-faint);
   }
   .card.ready .status { color: var(--accent); }
 
   /* ---------- Method steps ---------- */
-  .steps { display: grid; gap: 18px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); counter-reset: step; }
-  .step {
-    background: var(--surface); border: 1px solid var(--line);
-    border-radius: var(--radius); padding: 24px;
-  }
+  .steps { display: grid; gap: 18px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+  .step { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; }
   .step .num {
     width: 30px; height: 30px; border-radius: 50%;
     background: var(--accent); color: #fff;
@@ -155,7 +201,7 @@
   .step h3 { font-size: 1rem; font-weight: 700; margin-bottom: 6px; }
   .step p { color: var(--ink-soft); font-size: .9rem; }
 
-  /* ---------- Principle banner ---------- */
+  /* ---------- Grundsatz ---------- */
   .principle {
     background: linear-gradient(135deg, var(--accent-dark), var(--accent));
     border-radius: var(--radius); color: #fff;
@@ -166,10 +212,7 @@
   .principle p { color: rgba(255,255,255,.85); max-width: 640px; font-size: .97rem; }
 
   /* ---------- Footer ---------- */
-  footer {
-    border-top: 1px solid var(--line);
-    padding: 40px 0 56px; color: var(--ink-faint); font-size: .88rem;
-  }
+  footer { border-top: 1px solid var(--line); padding: 40px 0 56px; color: var(--ink-faint); font-size: .88rem; }
   footer .cols { display: flex; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
   footer a { color: var(--ink-soft); text-decoration: none; }
   footer a:hover { color: var(--accent); }
@@ -180,13 +223,19 @@
 <header>
   <div class="wrap nav">
     <a class="brand" href="#top">
-      <span class="brand-mark">SA</span>
+      <span class="brand-mark">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 8v13H3V8"/>
+          <path d="M1 3h22v5H1z"/>
+          <path d="M10 12h4"/>
+        </svg>
+      </span>
       Sachpolitik-Archiv
     </a>
     <nav class="links">
+      <a href="#aktuell">Aktuell</a>
       <a href="#themen">Themenfelder</a>
       <a href="#methode">So arbeiten wir</a>
-      <a href="#prinzip">Grundsatz</a>
     </nav>
   </div>
 </header>
@@ -200,11 +249,70 @@
     <p class="lead">
       Ein persönliches Projekt für sachorientierte Politik als Archiv: Hier werden politische
       Ideen, Fakten und Quellen gesammelt, verknüpft und nachvollziehbar begründet.
-      Neue Erkenntnisse werden offen korrigiert.
+      Neue Erkenntnisse werden offen korrigiert – alles ist zum Nachschlagen und Mitdenken da.
     </p>
     <div class="cta-row">
-      <a class="btn btn-primary" href="#themen">Themen entdecken</a>
-      <a class="btn btn-ghost" href="#methode">Wie hier gearbeitet wird</a>
+      <a class="btn btn-primary" href="#aktuell">Aktuelle Analysen ansehen</a>
+      <a class="btn btn-ghost" href="#themen">Alle Themenfelder</a>
+    </div>
+  </div>
+
+  <!-- AKTUELL: horizontaler Banner-Streifen -->
+  <div class="wrap news-section" id="aktuell">
+    <div class="news-head">
+      <span class="news-badge">Aktuell</span>
+      <span class="label">Analysen &amp; Standpunkte</span>
+      <span class="news-hint">Zum Blättern seitlich scrollen →</span>
+    </div>
+
+    <div class="banner-track">
+      <!-- Ukraine -->
+      <a class="banner-card" href="#aktuell">
+        <div class="banner-img img-ukraine">🇺🇦
+          <!-- Foto einsetzen: <img src="bilder/ukraine.jpg" alt=""> -->
+        </div>
+        <div class="banner-body">
+          <h3>Ukraine: Geschichte, Eskalation und Deutschlands Lage</h3>
+          <p>Der Überblick: Von 1991 bis heute – und warum der Konflikt auch Deutschland betrifft.</p>
+          <div class="banner-meta"><time datetime="2026-11">Nov 2026</time><span class="soon">Seite folgt</span></div>
+        </div>
+      </a>
+
+      <!-- Bundeshaushalt -->
+      <a class="banner-card" href="#aktuell">
+        <div class="banner-img img-haushalt">💶
+          <!-- Foto einsetzen: <img src="bilder/haushalt.jpg" alt=""> -->
+        </div>
+        <div class="banner-body">
+          <h3>Bundeshaushalt 2026</h3>
+          <p>Prioritäten, Sparansätze und Lücken – was woanders kaum jemand aufschläüsselt.</p>
+          <div class="banner-meta"><time datetime="2026-11">Nov 2026</time><span class="soon">Seite folgt</span></div>
+        </div>
+      </a>
+
+      <!-- Bezahlbarkeit -->
+      <a class="banner-card" href="#aktuell">
+        <div class="banner-img img-bezahl">🏠
+          <!-- Foto einsetzen: <img src="bilder/bezahlbarkeit.jpg" alt=""> -->
+        </div>
+        <div class="banner-body">
+          <h3>Bezahlbarkeit in Deutschland</h3>
+          <p>Wohnen, Energie, Preise: Wo das Geld fehlt – und was die realen Ursachen sind.</p>
+          <div class="banner-meta"><time datetime="2026-11">Nov 2026</time><span class="soon">Seite folgt</span></div>
+        </div>
+      </a>
+
+      <!-- Stromnetz -->
+      <a class="banner-card" href="#aktuell">
+        <div class="banner-img img-strom">⚡
+          <!-- Foto einsetzen: <img src="bilder/stromnetz.jpg" alt=""> -->
+        </div>
+        <div class="banner-body">
+          <h3>Stromnetzbelastung &amp; -entlastung</h3>
+          <p>Aktueller Standpunkt und bereits genehmigte Projekte im Überblick.</p>
+          <div class="banner-meta"><time datetime="2026-11">Nov 2026</time><span class="soon">Seite folgt</span></div>
+        </div>
+      </a>
     </div>
   </div>
 
@@ -217,42 +325,12 @@
         strukturierte Argumentation aufbereitet – mit Standpunkt, Begründung und Gegenargumenten.</p>
       </div>
       <div class="grid">
-        <div class="card">
-          <div class="icon">🤝</div>
-          <h3>Sozial</h3>
-          <p>Soziale Sicherung, Gesundheit, Arbeit und Teilhabe.</p>
-          <span class="status">In Arbeit</span>
-        </div>
-        <div class="card">
-          <div class="icon">📈</div>
-          <h3>Wirtschaft</h3>
-          <p>Finanzen, Energie, Infrastruktur und Standortpolitik.</p>
-          <span class="status">In Arbeit</span>
-        </div>
-        <div class="card">
-          <div class="icon">🏛️</div>
-          <h3>Staat</h3>
-          <p>Institutionen, Rechtsstaat, Verwaltung und Digitalisierung.</p>
-          <span class="status">In Arbeit</span>
-        </div>
-        <div class="card">
-          <div class="icon">🌱</div>
-          <h3>Natur</h3>
-          <p>Klima, Umwelt, Landwirtschaft und Verkehrswende.</p>
-          <span class="status">In Arbeit</span>
-        </div>
-        <div class="card">
-          <div class="icon">🌐</div>
-          <h3>Migration</h3>
-          <p>Zuwanderung, Integration und Asylpolitik.</p>
-          <span class="status">In Arbeit</span>
-        </div>
-        <div class="card">
-          <div class="icon">🕊️</div>
-          <h3>Ausland</h3>
-          <p>Außen-, Sicherheits- und Europapolitik.</p>
-          <span class="status">In Arbeit</span>
-        </div>
+        <div class="card"><div class="icon">🤝</div><h3>Sozial</h3><p>Soziale Sicherung, Gesundheit, Arbeit und Teilhabe.</p><span class="status">In Arbeit</span></div>
+        <div class="card"><div class="icon">📈</div><h3>Wirtschaft</h3><p>Finanzen, Energie, Infrastruktur und Standortpolitik.</p><span class="status">In Arbeit</span></div>
+        <div class="card"><div class="icon">🏛️</div><h3>Staat</h3><p>Institutionen, Rechtsstaat, Verwaltung und Digitalisierung.</p><span class="status">In Arbeit</span></div>
+        <div class="card"><div class="icon">🌱</div><h3>Natur</h3><p>Klima, Umwelt, Landwirtschaft und Verkehrswende.</p><span class="status">In Arbeit</span></div>
+        <div class="card"><div class="icon">🌐</div><h3>Migration</h3><p>Zuwanderung, Integration und Asylpolitik.</p><span class="status">In Arbeit</span></div>
+        <div class="card"><div class="icon">🕊️</div><h3>Ausland</h3><p>Außen-, Sicherheits- und Europapolitik.</p><span class="status">In Arbeit</span></div>
       </div>
     </div>
   </section>
@@ -266,26 +344,10 @@
         selbst nachprüfen kannst.</p>
       </div>
       <div class="steps">
-        <div class="step">
-          <div class="num">1</div>
-          <h3>Standpunkt</h3>
-          <p>Die Position in wenigen Sätzen – klar und ohne Drumherum.</p>
-        </div>
-        <div class="step">
-          <div class="num">2</div>
-          <h3>Begründung</h3>
-          <p>Jedes Argument wird mit belegbaren Fakten und Quellen untermauert.</p>
-        </div>
-        <div class="step">
-          <div class="num">3</div>
-          <h3>Gegenargumente</h3>
-          <p>Die stärksten Einwände kommen prominent vor – und werden ernst beantwortet.</p>
-        </div>
-        <div class="step">
-          <div class="num">4</div>
-          <h3>Offene Korrektur</h3>
-          <p>Neue Erkenntnisse? Dann wird hier sichtbar korrigiert statt vertuscht.</p>
-        </div>
+        <div class="step"><div class="num">1</div><h3>Standpunkt</h3><p>Die Position in wenigen Sätzen – klar und ohne Drumherum.</p></div>
+        <div class="step"><div class="num">2</div><h3>Begründung</h3><p>Jedes Argument wird mit belegbaren Fakten und Quellen untermauert.</p></div>
+        <div class="step"><div class="num">3</div><h3>Gegenargumente</h3><p>Die stärksten Einwände kommen prominent vor – und werden ernst beantwortet.</p></div>
+        <div class="step"><div class="num">4</div><h3>Offene Korrektur</h3><p>Neue Erkenntnisse? Dann wird hier sichtbar korrigiert statt vertuscht.</p></div>
       </div>
     </div>
   </section>
