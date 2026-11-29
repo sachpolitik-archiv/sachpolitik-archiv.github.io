@@ -3,28 +3,22 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Sachpolitik-Archiv – Dokumentations- &amp; Analyseplattform</title>
-<meta name="description" content="Unabhängiges Wissensarchiv für sachorientierte Politik: Dossiers, Primärquellen, Pro- und Contra-Abwägungen sowie offene Fehlerkorrekturen.">
+<title>Sachpolitik-Archiv – Klar erklärt, nachprüfbar belegt</title>
+<meta name="description" content="Sachliche Antworten und Fakten zu Themen, die uns im Alltag betreffen – mit Quellen und offenen Korrekturen.">
 <style>
   :root {
-    --bg: #f6f7f9;
+    --bg: #f8f9fb;
     --surface: #ffffff;
-    --surface-subtle: #f0f2f5;
-    --ink: #111827;
-    --ink-soft: #374151;
-    --ink-muted: #6b7280;
-    --primary: #103b66;
-    --primary-hover: #0a2744;
-    --primary-tint: #eef3f8;
-    --border: #d8dee6;
-    --border-strong: #b8c2cf;
-    --status-draft: #8a5300;
-    --status-draft-bg: #fef6e7;
-    --status-review: #103b66;
-    --status-review-bg: #eef3f8;
-    --radius: 6px;
-    --header-h: 72px;
-    --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+    --ink: #141c26;
+    --ink-soft: #4b5565;
+    --ink-muted: #768294;
+    --primary: #164673;
+    --primary-hover: #0f3254;
+    --primary-soft: #eaf1f8;
+    --border: #e1e6ee;
+    --radius: 14px;
+    --shadow: 0 4px 20px rgba(20, 28, 38, .05);
+    --shadow-hover: 0 12px 30px rgba(20, 28, 38, .10);
   }
 
   *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
@@ -38,452 +32,235 @@
     -webkit-font-smoothing: antialiased;
   }
 
-  [id] { scroll-margin-top: calc(var(--header-h) + 28px); }
+  [id] { scroll-margin-top: 84px; }
 
-  :focus-visible {
-    outline: 2px solid var(--primary);
-    outline-offset: 2px;
-  }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
 
-  .wrap { max-width: 1140px; margin: 0 auto; padding: 0 24px; }
-
-  /* ---------- Top-Systemleiste (Institutionell) ---------- */
-  .meta-bar {
-    background: #0d2b4a;
-    color: rgba(255,255,255,.88);
-    font-size: .78rem;
-    letter-spacing: .01em;
-    border-bottom: 1px solid rgba(255,255,255,.12);
-  }
-  .meta-bar .wrap {
-    display: flex; justify-content: space-between; align-items: center;
-    min-height: 34px; gap: 16px; flex-wrap: wrap; padding-top: 4px; padding-bottom: 4px;
-  }
-  .meta-bar-items { display: flex; gap: 20px; align-items: center; flex-wrap: wrap; }
-  .meta-bar span { display: inline-flex; align-items: center; gap: 6px; }
-  .status-dot {
-    width: 7px; height: 7px; border-radius: 50%;
-    background: #34d399; display: inline-block;
-  }
-
-  /* ---------- Haupt-Header ---------- */
+  /* Header */
   header {
-    position: sticky; top: 0; z-index: 50;
-    background: var(--surface);
+    position: sticky; top: 0; z-index: 40;
+    background: rgba(255,255,255,.92);
+    backdrop-filter: blur(10px);
     border-bottom: 1px solid var(--border);
   }
   .nav {
     display: flex; align-items: center; justify-content: space-between;
-    height: var(--header-h); gap: 24px;
+    height: 68px; gap: 20px;
   }
   .brand {
-    display: flex; align-items: center; gap: 14px;
+    display: flex; align-items: center; gap: 11px;
     text-decoration: none; color: var(--ink);
+    font-weight: 800; font-size: 1.05rem; letter-spacing: -.015em;
   }
-  .brand-emblem {
-    width: 38px; height: 38px;
+  .brand-badge {
+    width: 34px; height: 34px; border-radius: 9px;
     background: var(--primary); color: #fff;
-    border-radius: 4px;
     display: grid; place-items: center;
-    flex-shrink: 0;
   }
-  .brand-text { display: flex; flex-direction: column; line-height: 1.2; }
-  .brand-title { font-weight: 800; font-size: 1.08rem; letter-spacing: -.015em; }
-  .brand-sub { font-size: .76rem; color: var(--ink-muted); font-weight: 500; }
-
-  nav.links { display: flex; align-items: center; gap: 28px; }
+  nav.links { display: flex; gap: 26px; }
   nav.links a {
-    color: var(--ink-soft); text-decoration: none;
-    font-size: .92rem; font-weight: 600;
-    padding: 6px 0; border-bottom: 2px solid transparent;
-    transition: color .15s ease, border-color .15s ease;
+    text-decoration: none; color: var(--ink-soft);
+    font-weight: 600; font-size: .94rem;
+    transition: color .15s ease;
   }
-  nav.links a:hover { color: var(--primary); border-bottom-color: var(--primary); }
+  nav.links a:hover { color: var(--primary); }
+  @media (max-width: 640px) { nav.links { display: none; } }
 
-  .menu-toggle {
-    display: none;
-    background: var(--surface); border: 1px solid var(--border);
-    border-radius: 4px; padding: 8px 10px;
-    color: var(--ink); cursor: pointer;
-  }
-  @media (max-width: 760px) {
-    .menu-toggle { display: inline-flex; align-items: center; justify-content: center; }
-    nav.links {
-      display: none;
-      position: absolute; top: var(--header-h); left: 0; right: 0;
-      background: var(--surface); border-bottom: 1px solid var(--border);
-      flex-direction: column; align-items: flex-start;
-      padding: 16px 24px 20px; gap: 12px;
-      box-shadow: 0 10px 24px rgba(0,0,0,.08);
-    }
-    nav.links.open { display: flex; }
-  }
-
-  /* ---------- Hero (Redaktionelles Leitbild) ---------- */
-  .hero {
+  /* Hero */
+  .hero { padding: 56px 0 36px; }
+  .hero-box {
     background: var(--surface);
-    border-bottom: 1px solid var(--border);
-    padding: 56px 0 60px;
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: clamp(32px, 5vw, 52px);
+    box-shadow: var(--shadow);
   }
-  .hero-grid {
-    display: grid; grid-template-columns: 1.45fr 1fr;
-    gap: 44px; align-items: start;
-  }
-  @media (max-width: 880px) { .hero-grid { grid-template-columns: 1fr; gap: 32px; } }
-
-  .eyebrow {
+  .tag {
     display: inline-block;
-    font-family: var(--mono);
-    font-size: .78rem; font-weight: 600;
-    color: var(--primary);
-    background: var(--primary-tint);
-    border: 1px solid rgba(16,59,102,.18);
-    padding: 4px 10px; border-radius: 4px;
-    margin-bottom: 18px;
+    background: var(--primary-soft); color: var(--primary);
+    font-size: .78rem; font-weight: 700; letter-spacing: .04em;
+    text-transform: uppercase; padding: 5px 12px; border-radius: 999px;
+    margin-bottom: 16px;
   }
   .hero h1 {
-    font-size: clamp(1.95rem, 4vw, 2.85rem);
-    line-height: 1.14; letter-spacing: -.025em;
-    font-weight: 800; color: var(--ink);
-    margin-bottom: 18px;
+    font-size: clamp(2rem, 4.6vw, 3rem);
+    line-height: 1.12; letter-spacing: -.025em;
+    font-weight: 800; max-width: 19ch;
+    margin-bottom: 16px;
   }
-  .hero p.lead {
-    font-size: 1.08rem; color: var(--ink-soft);
-    max-width: 62ch; margin-bottom: 28px;
+  .hero p {
+    font-size: 1.1rem; color: var(--ink-soft);
+    max-width: 56ch; margin-bottom: 26px;
   }
-  .cta-row { display: flex; gap: 12px; flex-wrap: wrap; }
+  .actions { display: flex; gap: 12px; flex-wrap: wrap; }
   .btn {
     display: inline-flex; align-items: center; gap: 8px;
-    padding: 11px 20px; border-radius: 4px;
-    font-size: .92rem; font-weight: 600;
-    text-decoration: none; cursor: pointer;
-    border: 1px solid transparent;
-    transition: background .15s ease, border-color .15s ease;
+    padding: 12px 22px; border-radius: 10px;
+    font-weight: 650; font-size: .95rem; text-decoration: none;
+    cursor: pointer; border: 1px solid transparent;
+    transition: all .16s ease;
   }
-  .btn-primary { background: var(--primary); color: #fff; }
-  .btn-primary:hover { background: var(--primary-hover); }
-  .btn-secondary {
-    background: var(--surface); color: var(--ink);
-    border-color: var(--border-strong);
-  }
-  .btn-secondary:hover { border-color: var(--primary); color: var(--primary); }
+  .btn-main { background: var(--primary); color: #fff; }
+  .btn-main:hover { background: var(--primary-hover); transform: translateY(-1px); }
+  .btn-light { background: var(--bg); color: var(--ink); border-color: var(--border); }
+  .btn-light:hover { border-color: var(--primary); color: var(--primary); }
 
-  /* Archiv-Kennzahlen-Box rechts im Hero */
-  .archive-panel {
-    background: var(--bg);
-    border: 1px solid var(--border);
-    border-left: 4px solid var(--primary);
-    border-radius: var(--radius);
-    padding: 24px;
+  /* Sektionen */
+  section { padding: 44px 0; }
+  .sec-top {
+    display: flex; justify-content: space-between; align-items: baseline;
+    gap: 16px; flex-wrap: wrap; margin-bottom: 24px;
   }
-  .archive-panel-head {
-    font-size: .8rem; font-weight: 700; text-transform: uppercase;
-    letter-spacing: .06em; color: var(--ink-muted);
-    margin-bottom: 16px; display: flex; justify-content: space-between;
-  }
-  .stat-list { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 18px; }
-  .stat-item {
-    background: var(--surface); border: 1px solid var(--border);
-    border-radius: 4px; padding: 12px 14px;
-  }
-  .stat-val { font-size: 1.35rem; font-weight: 800; color: var(--primary); line-height: 1.2; }
-  .stat-lbl { font-size: .78rem; color: var(--ink-muted); margin-top: 2px; }
-  .archive-note {
-    font-size: .84rem; color: var(--ink-soft);
-    border-top: 1px solid var(--border); padding-top: 14px;
-  }
+  .sec-top h2 { font-size: 1.55rem; font-weight: 800; letter-spacing: -.02em; }
+  .sec-top p { color: var(--ink-soft); font-size: .96rem; }
 
-  /* ---------- Filter- & Suchleiste ---------- */
-  .toolbar-section { padding: 48px 0 0; }
-  .section-header {
-    display: flex; justify-content: space-between; align-items: flex-end;
-    gap: 20px; flex-wrap: wrap;
-    padding-bottom: 18px; border-bottom: 2px solid var(--ink);
-    margin-bottom: 24px;
+  .filter-reset {
+    display: none; align-items: center; gap: 6px;
+    background: var(--primary-soft); color: var(--primary);
+    border: 1px solid rgba(22,70,115,.2);
+    padding: 6px 12px; border-radius: 999px;
+    font-size: .84rem; font-weight: 700; cursor: pointer;
   }
-  .section-header h2 {
-    font-size: 1.55rem; font-weight: 800; letter-spacing: -.015em;
-  }
-  .section-header p { color: var(--ink-muted); font-size: .92rem; max-width: 560px; }
+  .filter-reset.active { display: inline-flex; }
 
-  .filter-bar {
-    display: flex; justify-content: space-between; align-items: center;
-    gap: 16px; flex-wrap: wrap; margin-bottom: 28px;
+  /* Aktuelle Themen-Karten mit großen Bildern */
+  .cards-grid {
+    display: grid; gap: 22px;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
   }
-  .chip-group { display: flex; gap: 8px; flex-wrap: wrap; }
-  .chip {
-    background: var(--surface); border: 1px solid var(--border);
-    color: var(--ink-soft); padding: 7px 13px; border-radius: 4px;
-    font-size: .85rem; font-weight: 600; cursor: pointer;
-    transition: all .14s ease;
-  }
-  .chip:hover { border-color: var(--primary); color: var(--primary); }
-  .chip.active {
-    background: var(--primary); border-color: var(--primary); color: #fff;
-  }
-
-  .search-box {
-    position: relative; min-width: 260px; flex: 0 1 300px;
-  }
-  .search-box input {
-    width: 100%; padding: 8px 12px 8px 36px;
-    border: 1px solid var(--border-strong); border-radius: 4px;
-    background: var(--surface); color: var(--ink);
-    font-size: .88rem;
-  }
-  .search-box input:focus { border-color: var(--primary); outline: none; }
-  .search-box svg {
-    position: absolute; left: 11px; top: 50%; transform: translateY(-50%);
-    color: var(--ink-muted); pointer-events: none;
-  }
-
-  /* ---------- Dossier-Karten mit Bild-Slot & Quellenangabe ---------- */
-  .dossier-grid {
-    display: grid; gap: 24px;
-    grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
-    padding-bottom: 68px;
-  }
-  .dossier-card {
+  .topic-card {
     background: var(--surface);
     border: 1px solid var(--border);
     border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: var(--shadow);
     display: flex; flex-direction: column;
-    overflow: hidden;
-    transition: border-color .16s ease, box-shadow .16s ease;
+    text-align: left; cursor: pointer;
+    transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
   }
-  .dossier-card:hover {
-    border-color: var(--primary);
-    box-shadow: 0 8px 24px rgba(16,59,102,.08);
+  .topic-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-hover);
+    border-color: rgba(22,70,115,.35);
   }
-  .dossier-card.hidden { display: none; }
+  .topic-card.hidden { display: none; }
 
-  /* 16:9 Bild-Slot */
-  .dossier-media {
+  .card-pic {
+    aspect-ratio: 16 / 10;
     position: relative;
-    aspect-ratio: 16 / 9;
-    background: #1b2838;
-    border-bottom: 1px solid var(--border);
     overflow: hidden;
+    display: grid; place-items: center;
+    color: #fff;
   }
-  .dossier-media img {
+  .card-pic img {
     width: 100%; height: 100%; object-fit: cover; display: block;
   }
-  /* Sachlicher Platzhalter, solange noch keine lokale Bilddatei hinterlegt ist */
-  .media-placeholder {
-    position: absolute; inset: 0;
-    display: flex; flex-direction: column; justify-content: space-between;
-    padding: 14px 16px;
-    background: linear-gradient(135deg, #16324f 0%, #244b73 100%);
-    color: rgba(255,255,255,.9);
-  }
-  .media-placeholder.alt-1 { background: linear-gradient(135deg, #1d3557 0%, #2b547e 100%); }
-  .media-placeholder.alt-2 { background: linear-gradient(135deg, #1f4238 0%, #2e6152 100%); }
-  .media-placeholder.alt-3 { background: linear-gradient(135deg, #4a3513 0%, #73531d 100%); }
-  .media-slot-hint {
-    font-family: var(--mono); font-size: .72rem;
-    background: rgba(0,0,0,.35); padding: 3px 8px; border-radius: 3px;
-    align-self: flex-start;
-  }
-  .media-caption-bar {
-    background: var(--surface-subtle);
-    border-bottom: 1px solid var(--border);
-    padding: 6px 16px;
-    font-size: .74rem; color: var(--ink-muted);
-    display: flex; justify-content: space-between; gap: 8px;
-  }
-  .media-caption-bar span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .pic-1 { background: linear-gradient(135deg, #1d4ed8 0%, #1e3a8a 100%); }
+  .pic-2 { background: linear-gradient(135deg, #164673 0%, #0f2942 100%); }
+  .pic-3 { background: linear-gradient(135deg, #2d6a4f 0%, #1b4332 100%); }
+  .pic-4 { background: linear-gradient(135deg, #9a6700 0%, #634200 100%); }
 
-  .dossier-body {
-    padding: 20px 22px 22px;
-    display: flex; flex-direction: column; flex: 1;
-  }
-  .dossier-meta-top {
-    display: flex; justify-content: space-between; align-items: center;
-    gap: 8px; margin-bottom: 10px; flex-wrap: wrap;
-  }
-  .dossier-topic {
+  .card-body { padding: 20px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+  .card-cat {
     font-size: .75rem; font-weight: 700; text-transform: uppercase;
     letter-spacing: .05em; color: var(--primary);
   }
-  .dossier-id {
-    font-family: var(--mono); font-size: .75rem; color: var(--ink-muted);
-  }
-  .dossier-body h3 {
-    font-size: 1.12rem; font-weight: 750; line-height: 1.32;
-    margin-bottom: 10px; letter-spacing: -.01em;
-  }
-  .dossier-body p {
-    font-size: .92rem; color: var(--ink-soft); margin-bottom: 18px;
+  .card-body h3 { font-size: 1.08rem; font-weight: 750; line-height: 1.3; }
+  .card-body p { font-size: .92rem; color: var(--ink-soft); }
+  .card-more {
+    margin-top: auto; padding-top: 10px;
+    font-size: .86rem; font-weight: 700; color: var(--primary);
   }
 
-  .dossier-footer {
-    margin-top: auto; padding-top: 14px;
-    border-top: 1px solid var(--border);
-    display: flex; align-items: center; justify-content: space-between;
-    gap: 10px; font-size: .8rem;
-  }
-  .status-pill {
-    display: inline-flex; align-items: center; gap: 5px;
-    font-weight: 600; padding: 3px 8px; border-radius: 3px;
-    background: var(--status-draft-bg); color: var(--status-draft);
-  }
-  .dossier-action {
-    background: none; border: none; color: var(--primary);
-    font-weight: 700; font-size: .84rem; cursor: pointer;
-    display: inline-flex; align-items: center; gap: 4px;
-  }
-  .dossier-action:hover { text-decoration: underline; }
-
-  /* ---------- Politikfelder-Übersicht (Tabellarisch / Strukturiert) ---------- */
-  .section-band {
+  /* Alle Themenfelder (6 Bereiche zum Stöbern & Filtern) */
+  .fields-band {
     background: var(--surface);
     border-top: 1px solid var(--border);
     border-bottom: 1px solid var(--border);
-    padding: 64px 0;
+    padding: 56px 0;
   }
-  .taxonomy-grid {
+  .fields-grid {
     display: grid; gap: 16px;
-    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
   }
-  .tax-item {
-    border: 1px solid var(--border); border-radius: var(--radius);
-    padding: 20px 22px; background: var(--bg);
-    display: flex; flex-direction: column; gap: 8px;
+  .field-card {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 22px;
+    display: flex; align-items: flex-start; gap: 16px;
+    text-align: left; cursor: pointer;
+    transition: all .16s ease;
   }
-  .tax-head {
-    display: flex; justify-content: space-between; align-items: center;
-  }
-  .tax-code {
-    font-family: var(--mono); font-size: .76rem; font-weight: 700;
-    color: var(--primary); background: var(--primary-tint);
-    padding: 2px 7px; border-radius: 3px;
-  }
-  .tax-item h3 { font-size: 1.05rem; font-weight: 750; }
-  .tax-item p { font-size: .9rem; color: var(--ink-soft); }
-  .tax-link {
-    margin-top: 6px; align-self: flex-start;
-    background: none; border: none; color: var(--primary);
-    font-size: .84rem; font-weight: 600; cursor: pointer;
-  }
-  .tax-link:hover { text-decoration: underline; }
-
-  /* ---------- Methodik & Prüfstandard ---------- */
-  .method-section { padding: 64px 0; }
-  .method-grid {
-    display: grid; gap: 20px;
-    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-  }
-  .method-card {
-    background: var(--surface); border: 1px solid var(--border);
-    border-top: 3px solid var(--primary);
-    border-radius: var(--radius); padding: 22px;
-  }
-  .method-step {
-    font-family: var(--mono); font-size: .78rem; font-weight: 700;
-    color: var(--primary); margin-bottom: 8px; display: block;
-  }
-  .method-card h3 { font-size: 1.02rem; font-weight: 750; margin-bottom: 8px; }
-  .method-card p { font-size: .9rem; color: var(--ink-soft); }
-
-  /* ---------- Leitprinzip-Box ---------- */
-  .charter-box {
-    background: var(--primary); color: #fff;
-    border-radius: var(--radius); padding: 36px 40px;
-    display: grid; grid-template-columns: auto 1fr; gap: 24px; align-items: center;
-    margin-bottom: 64px;
-  }
-  @media (max-width: 640px) { .charter-box { grid-template-columns: 1fr; padding: 28px 24px; } }
-  .charter-icon {
-    width: 52px; height: 52px; border-radius: 6px;
-    background: rgba(255,255,255,.12);
-    display: grid; place-items: center;
-  }
-  .charter-box h2 { font-size: 1.32rem; font-weight: 800; margin-bottom: 6px; }
-  .charter-box p { color: rgba(255,255,255,.9); font-size: .95rem; max-width: 68ch; }
-
-  /* ---------- Footer ---------- */
-  footer {
+  .field-card:hover {
     background: var(--surface);
-    border-top: 1px solid var(--border);
-    padding: 40px 0 48px;
-    font-size: .86rem; color: var(--ink-muted);
+    border-color: var(--primary);
+    box-shadow: var(--shadow);
+    transform: translateY(-2px);
   }
-  .footer-grid {
-    display: flex; justify-content: space-between; gap: 24px; flex-wrap: wrap;
+  .field-icon {
+    width: 44px; height: 44px; border-radius: 11px;
+    background: var(--primary-soft); color: var(--primary);
+    display: grid; place-items: center; flex-shrink: 0;
   }
-  .footer-nav { display: flex; gap: 20px; flex-wrap: wrap; }
-  .footer-nav a { color: var(--ink-soft); text-decoration: none; }
-  .footer-nav a:hover { color: var(--primary); text-decoration: underline; }
+  .field-content h3 { font-size: 1.05rem; font-weight: 750; margin-bottom: 4px; }
+  .field-content p { font-size: .9rem; color: var(--ink-soft); margin-bottom: 8px; }
+  .field-meta { font-size: .78rem; font-weight: 700; color: var(--primary); }
 
-  /* ---------- Dossier-Vorschau Modal ---------- */
-  dialog.dossier-modal {
-    margin: auto; border: 1px solid var(--border-strong);
-    border-radius: var(--radius); padding: 0;
-    max-width: 560px; width: calc(100% - 32px);
-    background: var(--surface); color: var(--ink);
-    box-shadow: 0 24px 64px rgba(17,24,39,.28);
+  /* 3-Schritte-Streifen */
+  .promise-strip {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 32px;
+    display: grid; gap: 24px;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    box-shadow: var(--shadow);
   }
-  dialog.dossier-modal::backdrop { background: rgba(17,24,39,.55); }
-  .modal-head {
-    background: var(--bg); padding: 18px 24px;
-    border-bottom: 1px solid var(--border);
-    display: flex; justify-content: space-between; align-items: center;
+  .promise-item h3 { font-size: 1rem; font-weight: 750; margin-bottom: 6px; }
+  .promise-item p { font-size: .9rem; color: var(--ink-soft); }
+  .promise-num {
+    display: inline-block; font-size: .78rem; font-weight: 800;
+    color: var(--primary); background: var(--primary-soft);
+    padding: 3px 9px; border-radius: 999px; margin-bottom: 10px;
   }
-  .modal-body { padding: 24px; }
-  .modal-body h3 { font-size: 1.25rem; font-weight: 800; margin-bottom: 10px; line-height: 1.3; }
-  .modal-body p { font-size: .94rem; color: var(--ink-soft); margin-bottom: 18px; }
-  .modal-checklist {
-    background: var(--bg); border: 1px solid var(--border);
-    border-radius: 4px; padding: 14px 16px; font-size: .86rem;
-    margin-bottom: 20px;
-  }
-  .modal-checklist ul { margin-left: 18px; margin-top: 6px; color: var(--ink-soft); }
-  .modal-foot {
-    padding: 14px 24px; background: var(--bg);
+
+  /* Footer */
+  footer {
+    margin-top: 24px;
     border-top: 1px solid var(--border);
-    display: flex; justify-content: flex-end;
+    padding: 32px 0 44px;
+    font-size: .88rem; color: var(--ink-muted);
   }
+  .foot-row { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+
+  /* Dialog */
+  dialog {
+    margin: auto; border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 28px;
+    max-width: 480px; width: calc(100% - 32px);
+    background: var(--surface); color: var(--ink);
+    box-shadow: 0 24px 60px rgba(0,0,0,.22);
+  }
+  dialog::backdrop { background: rgba(20,28,38,.45); backdrop-filter: blur(3px); }
+  dialog h3 { font-size: 1.25rem; font-weight: 800; margin: 8px 0 10px; }
+  dialog p { color: var(--ink-soft); font-size: .95rem; margin-bottom: 20px; }
 </style>
 </head>
 <body>
 
-<!-- System-Statusleiste -->
-<div class="meta-bar">
-  <div class="wrap">
-    <div class="meta-bar-items">
-      <span><i class="status-dot" aria-hidden="true"></i> Öffentliches Wissensarchiv · Version 0.4</span>
-      <span>Redaktionsstand: November 2026</span>
-    </div>
-    <div>Prüfbarer Quellennachweis &amp; offenes Änderungsprotokoll</div>
-  </div>
-</div>
-
-<!-- Hauptnavigation -->
 <header>
   <div class="wrap nav">
     <a class="brand" href="#top">
-      <span class="brand-emblem" aria-hidden="true">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/>
-          <line x1="8" y1="7" x2="16" y2="7"/>
-          <line x1="8" y1="11" x2="14" y2="11"/>
-        </svg>
+      <span class="brand-badge" aria-hidden="true">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
       </span>
-      <span class="brand-text">
-        <span class="brand-title">Sachpolitik-Archiv</span>
-        <span class="brand-sub">Dokumentation · Analyse · Quellenlage</span>
-      </span>
+      Sachpolitik-Archiv
     </a>
-
-    <button class="menu-toggle" id="menuToggle" aria-label="Navigation umschalten" aria-expanded="false" aria-controls="mainNav">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
-    </button>
-
-    <nav class="links" id="mainNav" aria-label="Hauptnavigation">
-      <a href="#dossiers">Dossiers &amp; Analysen</a>
-      <a href="#systematik">Systematik</a>
-      <a href="#methodik">Prüfmethodik</a>
-      <a href="#leitprinzip">Leitprinzip</a>
+    <nav class="links">
+      <a href="#aktuell">Aktuell</a>
+      <a href="#themenfelder">Alle Themenfelder</a>
+      <a href="#so-funktionierts">So funktioniert’s</a>
     </nav>
   </div>
 </header>
@@ -491,425 +268,275 @@
 <main id="top">
 
   <!-- HERO -->
-  <section class="hero">
-    <div class="wrap hero-grid">
-      <div>
-        <span class="eyebrow">DOKUMENTATIONSPLATTFORM · SACHPOLITIK</span>
-        <h1>Politische Sachfragen systematisch dokumentiert und nachprüfbar begründet.</h1>
-        <p class="lead">
-          Das Sachpolitik-Archiv sammelt Daten, Primärquellen und Argumentationslinien zu zentralen
-          politischen Themenfeldern. Jede Position wird mit Belegen verknüpft, mit Gegenargumenten
-          konfrontiert und bei neuen Erkenntnissen transparent korrigiert.
-        </p>
-        <div class="cta-row">
-          <a class="btn btn-primary" href="#dossiers">Aktuelle Dossiers einsehen</a>
-          <a class="btn btn-secondary" href="#methodik">Aufbau &amp; Prüfmethodik</a>
-        </div>
-      </div>
-
-      <!-- Archiv-Übersichtspanel -->
-      <aside class="archive-panel" aria-label="Archiv-Kennzahlen">
-        <div class="archive-panel-head">
-          <span>Bestandsübersicht</span>
-          <span>Stand: 11/2026</span>
-        </div>
-        <div class="stat-list">
-          <div class="stat-item">
-            <div class="stat-val">04</div>
-            <div class="stat-lbl">Dossiers in Bearbeitung</div>
-          </div>
-          <div class="stat-item">
-            <div class="stat-val">06</div>
-            <div class="stat-lbl">Politik-Ressorts</div>
-          </div>
-          <div class="stat-item">
-            <div class="stat-val">100 %</div>
-            <div class="stat-lbl">Primärquellen-Pflicht</div>
-          </div>
-          <div class="stat-item">
-            <div class="stat-val">Offen</div>
-            <div class="stat-lbl">Korrektur-Historie</div>
-          </div>
-        </div>
-        <p class="archive-note">
-          <strong>Hinweis zum Projektstatus:</strong> Die ersten vier Basis-Dossiers befinden sich in der redaktionellen Endprüfung vor Veröffentlichung.
-        </p>
-      </aside>
-    </div>
-  </section>
-
-  <!-- AKTUELLE DOSSIERS MIT BILD-SLOTS & QUELLENANGABE -->
-  <section class="toolbar-section" id="dossiers" aria-labelledby="dossiers-heading">
-    <div class="wrap">
-      <div class="section-header">
-        <div>
-          <h2 id="dossiers-heading">Aktuelle Dossiers &amp; Standpunkte</h2>
-          <p>Strukturierte Analysen mit Belegverzeichnis, Gegenpositionen und dokumentiertem Bearbeitungsstand.</p>
-        </div>
-      </div>
-
-      <!-- Filter- und Suchleiste -->
-      <div class="filter-bar">
-        <div class="chip-group" role="group" aria-label="Nach Politikfeld filtern">
-          <button type="button" class="chip active" data-filter="Alle">Alle (4)</button>
-          <button type="button" class="chip" data-filter="Ausland">Ausland</button>
-          <button type="button" class="chip" data-filter="Wirtschaft">Wirtschaft</button>
-          <button type="button" class="chip" data-filter="Sozial">Sozial</button>
-          <button type="button" class="chip" data-filter="Natur">Natur &amp; Energie</button>
-        </div>
-
-        <div class="search-box">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-          <input type="search" id="searchInput" placeholder="Dossiers durchsuchen..." aria-label="Dossiers durchsuchen">
-        </div>
-      </div>
-
-      <div class="dossier-grid" id="dossierGrid">
-
-        <!-- Dossier 1: Ukraine -->
-        <figure class="dossier-card" data-category="Ausland" data-id="SPA-2026-01" data-title="Ukraine: Geschichte, Eskalation und Deutschlands Lage" data-summary="Chronologische Einordnung von 1991 bis heute, völkerrechtliche Grundlagen, europäische Sicherheitsarchitektur sowie sicherheits- und wirtschaftspolitische Auswirkungen auf Deutschland.">
-          <div class="dossier-media">
-            <!-- Sobald Bild hochgeladen: <img src="assets/img/ukraine-karte.webp" alt="Historische und geopolitische Einordnung Osteuropas" loading="lazy"> -->
-            <div class="media-placeholder">
-              <span class="media-slot-hint">Bild-Slot: assets/img/ukraine-karte.webp</span>
-              <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
-            </div>
-          </div>
-          <figcaption class="media-caption-bar">
-            <span>Abb.: Geopolitische Einordnung Osteuropa</span>
-            <span>Quelle: Platzhalter / CC-Lizenz</span>
-          </figcaption>
-          <div class="dossier-body">
-            <div class="dossier-meta-top">
-              <span class="dossier-topic">Ausland &amp; Sicherheit</span>
-              <span class="dossier-id">ID: SPA-2026-01</span>
-            </div>
-            <h3>Ukraine: Geschichte, Eskalation und Deutschlands Lage</h3>
-            <p>Der Überblick: Von 1991 bis heute – historische Linien, Verträge und warum der Konflikt Deutschland direkt betrifft.</p>
-            <div class="dossier-footer">
-              <span class="status-pill">Entwurf · Nov 2026</span>
-              <button type="button" class="dossier-action">Gliederung prüfen →</button>
-            </div>
-          </div>
-        </figure>
-
-        <!-- Dossier 2: Bundeshaushalt -->
-        <figure class="dossier-card" data-category="Wirtschaft" data-id="SPA-2026-02" data-title="Bundeshaushalt 2026: Prioritäten, Sparansätze und Lücken" data-summary="Aufschlüsselung der Einzelpläne des Bundeshaushalts 2026, Entwicklung der Zins- und Sozialausgaben, Investitionsquoten sowie reale Einsparpotenziale ohne Schönrechnen.">
-          <div class="dossier-media">
-            <!-- Sobald Bild hochgeladen: <img src="assets/img/bundeshaushalt-2026.webp" alt="Grafische Aufschlüsselung der Haushaltsblöcke" loading="lazy"> -->
-            <div class="media-placeholder alt-1">
-              <span class="media-slot-hint">Bild-Slot: assets/img/bundeshaushalt-2026.webp</span>
-              <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
-            </div>
-          </div>
-          <figcaption class="media-caption-bar">
-            <span>Abb.: Struktur der Bundesausgaben</span>
-            <span>Quelle: BMF-Daten / Eigene Grafik</span>
-          </figcaption>
-          <div class="dossier-body">
-            <div class="dossier-meta-top">
-              <span class="dossier-topic">Wirtschaft &amp; Finanzen</span>
-              <span class="dossier-id">ID: SPA-2026-02</span>
-            </div>
-            <h3>Bundeshaushalt 2026</h3>
-            <p>Prioritäten, Sparansätze und strukturelle Lücken – sachlich aufgeschlüsselt anhand der offiziellen Haushaltspläne.</p>
-            <div class="dossier-footer">
-              <span class="status-pill">Entwurf · Nov 2026</span>
-              <button type="button" class="dossier-action">Gliederung prüfen →</button>
-            </div>
-          </div>
-        </figure>
-
-        <!-- Dossier 3: Bezahlbarkeit -->
-        <figure class="dossier-card" data-category="Sozial" data-id="SPA-2026-03" data-title="Bezahlbarkeit in Deutschland: Wohnen, Energie, Lebenshaltung" data-summary="Empirische Untersuchung der Reallohnentwicklung, Wohnkostenbelastung nach Einkommensgruppen und Abgabenlast im Vergleich zu den tatsächlich wirksamen Kostentreibern.">
-          <div class="dossier-media">
-            <!-- Sobald Bild hochgeladen: <img src="assets/img/bezahlbarkeit-wohnen.webp" alt="Wohnungsbau und Lebenshaltungskosten in Deutschland" loading="lazy"> -->
-            <div class="media-placeholder alt-2">
-              <span class="media-slot-hint">Bild-Slot: assets/img/bezahlbarkeit-wohnen.webp</span>
-              <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
-            </div>
-          </div>
-          <figcaption class="media-caption-bar">
-            <span>Abb.: Wohnraum- und Preisentwicklung</span>
-            <span>Quelle: Destatis / Platzhalter</span>
-          </figcaption>
-          <div class="dossier-body">
-            <div class="dossier-meta-top">
-              <span class="dossier-topic">Soziales &amp; Lebenshaltung</span>
-              <span class="dossier-id">ID: SPA-2026-03</span>
-            </div>
-            <h3>Bezahlbarkeit in Deutschland</h3>
-            <p>Wohnen, Energie, Preise: Wo Haushalten konkret Geld fehlt – und welche Ursachen statistisch belegbar sind.</p>
-            <div class="dossier-footer">
-              <span class="status-pill">Entwurf · Nov 2026</span>
-              <button type="button" class="dossier-action">Gliederung prüfen →</button>
-            </div>
-          </div>
-        </figure>
-
-        <!-- Dossier 4: Stromnetz -->
-        <figure class="dossier-card" data-category="Natur" data-id="SPA-2026-04" data-title="Stromnetzbelastung & -entlastung im Übertragungsnetz" data-summary="Technischer Überblick zu Netzengpässen, Redispatch-Maßnahmen, Speicherausbau sowie dem aktuellen Genehmigungs- und Baufortschritt der großen Höchstspannungstrassen.">
-          <div class="dossier-media">
-            <!-- Sobald Bild hochgeladen: <img src="assets/img/stromnetz-umspannwerk.webp" alt="Umspannwerk und Hochspannungsleitungen" loading="lazy"> -->
-            <div class="media-placeholder alt-3">
-              <span class="media-slot-hint">Bild-Slot: assets/img/stromnetz-umspannwerk.webp</span>
-              <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
-            </div>
-          </div>
-          <figcaption class="media-caption-bar">
-            <span>Abb.: 110-kV-/380-kV-Netzinfrastruktur</span>
-            <span>Quelle: BNetzA / Platzhalter</span>
-          </figcaption>
-          <div class="dossier-body">
-            <div class="dossier-meta-top">
-              <span class="dossier-topic">Natur &amp; Energie</span>
-              <span class="dossier-id">ID: SPA-2026-04</span>
-            </div>
-            <h3>Stromnetzbelastung &amp; -entlastung</h3>
-            <p>Aktueller Standpunkt, Netzengpässe und bereits genehmigte Ausbauprojekte im nachprüfbaren Überblick.</p>
-            <div class="dossier-footer">
-              <span class="status-pill">Entwurf · Nov 2026</span>
-              <button type="button" class="dossier-action">Gliederung prüfen →</button>
-            </div>
-          </div>
-        </figure>
-
+  <div class="wrap hero">
+    <div class="hero-box">
+      <span class="tag">Sachpolitik · Klar &amp; nachprüfbar</span>
+      <h1>Politik verstehen, statt Schlagzeilen zu raten.</h1>
+      <p>
+        Hier sammeln wir Fakten, Hintergründe und Quellen zu Themen, die unseren Alltag prägen.
+        Ohne Parteiparolen – und offen korrigiert, wenn neue Erkenntnisse vorliegen.
+      </p>
+      <div class="actions">
+        <a class="btn btn-main" href="#aktuell">Aktuelle Themen ansehen</a>
+        <a class="btn btn-light" href="#themenfelder">Alle 6 Themenfelder</a>
       </div>
     </div>
-  </section>
-
-  <!-- SYSTEMATIK DER SECHS POLITIKFELDER -->
-  <section class="section-band" id="systematik" aria-labelledby="systematik-heading">
-    <div class="wrap">
-      <div class="section-header">
-        <div>
-          <h2 id="systematik-heading">Archiv-Systematik: Sechs Politikfelder</h2>
-          <p>Alle Dossiers sind einer festen Ressort-Systematik zugeordnet, um Querverbindungen zwischen Haushalt, Energie und Sozialpolitik sichtbar zu machen.</p>
-        </div>
-      </div>
-
-      <div class="taxonomy-grid">
-        <div class="tax-item">
-          <div class="tax-head">
-            <h3>Sozial</h3>
-            <span class="tax-code">RES-01</span>
-          </div>
-          <p>Soziale Sicherungssysteme, Gesundheit, Pflege, Arbeitsmarkt und gesellschaftliche Teilhabe.</p>
-          <button type="button" class="tax-link" data-jump-filter="Sozial">Zugehörige Dossiers anzeigen ↑</button>
-        </div>
-
-        <div class="tax-item">
-          <div class="tax-head">
-            <h3>Wirtschaft</h3>
-            <span class="tax-code">RES-02</span>
-          </div>
-          <p>Öffentliche Finanzen, Bundeshaushalt, Steuerpolitik, Infrastruktur und Wettbewerbsfähigkeit.</p>
-          <button type="button" class="tax-link" data-jump-filter="Wirtschaft">Zugehörige Dossiers anzeigen ↑</button>
-        </div>
-
-        <div class="tax-item">
-          <div class="tax-head">
-            <h3>Staat</h3>
-            <span class="tax-code">RES-03</span>
-          </div>
-          <p>Verfassungsinstitutionen, Rechtsstaatlichkeit, Föderalismus, Verwaltung und Staatsdigitalisierung.</p>
-          <span style="font-size:.82rem; color:var(--ink-muted); margin-top:6px;">Basis-Dossiers in Vorbereitung</span>
-        </div>
-
-        <div class="tax-item">
-          <div class="tax-head">
-            <h3>Natur &amp; Energie</h3>
-            <span class="tax-code">RES-04</span>
-          </div>
-          <p>Energieversorgung, Stromnetze, Klimaschutz, Umweltrecht, Landwirtschaft und Verkehr.</p>
-          <button type="button" class="tax-link" data-jump-filter="Natur">Zugehörige Dossiers anzeigen ↑</button>
-        </div>
-
-        <div class="tax-item">
-          <div class="tax-head">
-            <h3>Migration</h3>
-            <span class="tax-code">RES-05</span>
-          </div>
-          <p>Steuerung von Erwerbsmigration, Integration in Bildung und Arbeit sowie Asylverfahren.</p>
-          <span style="font-size:.82rem; color:var(--ink-muted); margin-top:6px;">Basis-Dossiers in Vorbereitung</span>
-        </div>
-
-        <div class="tax-item">
-          <div class="tax-head">
-            <h3>Ausland</h3>
-            <span class="tax-code">RES-06</span>
-          </div>
-          <p>Außenpolitik, Verteidigungs- und Sicherheitspolitik, Europäische Union und internationale Verträge.</p>
-          <button type="button" class="tax-link" data-jump-filter="Ausland">Zugehörige Dossiers anzeigen ↑</button>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- METHODIK -->
-  <section class="method-section" id="methodik" aria-labelledby="methodik-heading">
-    <div class="wrap">
-      <div class="section-header">
-        <div>
-          <h2 id="methodik-heading">Prüfmethodik &amp; Dokumentationsstandard</h2>
-          <p>Jeder Beitrag folgt einer verbindlichen Vier-Schritt-Struktur, damit Behauptungen und Quellen getrennt geprüft werden können.</p>
-        </div>
-      </div>
-
-      <div class="method-grid">
-        <div class="method-card">
-          <span class="method-step">SCHRITT 01 · THESE</span>
-          <h3>Klarer Standpunkt</h3>
-          <p>Die Kernaussage wird zu Beginn in wenigen präzisen Sätzen formuliert – ohne vage Rhetorik.</p>
-        </div>
-        <div class="method-card">
-          <span class="method-step">SCHRITT 02 · BELEG</span>
-          <h3>Primärquellen &amp; Daten</h3>
-          <p>Jede Tatsachenbehauptung verweist auf Gesetze, amtliche Statistiken oder begutachtete Studien.</p>
-        </div>
-        <div class="method-card">
-          <span class="method-step">SCHRITT 03 · ABWÄGUNG</span>
-          <h3>Gegenargumente</h3>
-          <p>Die stärksten Einwände werden im besten Licht dargestellt und sachlich auf ihre Tragfähigkeit geprüft.</p>
-        </div>
-        <div class="method-card">
-          <span class="method-step">SCHRITT 04 · REVISION</span>
-          <h3>Offenes Änderungslog</h3>
-          <p>Widerlegte Annahmen oder veraltete Zahlen werden mit Datum und Begründung sichtbar korrigiert.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- LEITPRINZIP -->
-  <div class="wrap" id="leitprinzip">
-    <section class="charter-box" aria-labelledby="charter-heading">
-      <div class="charter-icon" aria-hidden="true">
-        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M12 3v18"/><path d="M5 7h14"/><path d="M5 7l-3 7h6l-3-7z"/><path d="M19 7l-3 7h6l-3-7z"/>
-        </svg>
-      </div>
-      <div>
-        <h2 id="charter-heading">Leitprinzip: Überprüfbarkeit vor Lagerdenken</h2>
-        <p>
-          Ziel dieses Archivs ist keine parteipolitische Meinungsbildung, sondern eine belastbare,
-          öffentlich nachvollziehbare Wissensgrundlage. Jede Aussage soll anhand der verlinkten
-          Quellen eigenständig überprüft – und bei begründetem Widerspruch korrigiert werden können.
-        </p>
-      </div>
-    </section>
   </div>
+
+  <!-- 1. AKTUELLE THEMEN -->
+  <section id="aktuell">
+    <div class="wrap">
+      <div class="sec-top">
+        <div>
+          <h2>Aktuell im Fokus</h2>
+          <p>Klicke auf ein Thema für eine kurze Vorschau.</p>
+        </div>
+        <button type="button" class="filter-reset" id="resetFilter">
+          <span id="filterName">Filter: Alle</span> ✕
+        </button>
+      </div>
+
+      <div class="cards-grid">
+
+        <!-- Karte 1 -->
+        <button type="button" class="topic-card" data-field="Ausland" data-cat="Ausland" data-title="Ukraine &amp; Deutschland" data-text="Wie der Konflikt seit 1991 gewachsen ist – und was das konkret für Sicherheit, Energie und Politik in Deutschland bedeutet.">
+          <div class="card-pic pic-1">
+            <!-- Bild aktivieren: <img src="bilder/ukraine.jpg" alt="Blick auf Europa und Sicherheitsfragen"> -->
+            <svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+          </div>
+          <div class="card-body">
+            <span class="card-cat">Ausland</span>
+            <h3>Ukraine &amp; Deutschland</h3>
+            <p>Von 1991 bis heute: Hintergründe und Folgen für uns.</p>
+            <span class="card-more">Kurzübersicht →</span>
+          </div>
+        </button>
+
+        <!-- Karte 2 -->
+        <button type="button" class="topic-card" data-field="Wirtschaft" data-cat="Wirtschaft" data-title="Bundeshaushalt 2026" data-text="Wohin fließen unsere Steuergelder, wo wird gespart und wo entstehen Lücken? Sachlich erklärt anhand offizieller Zahlen.">
+          <div class="card-pic pic-2">
+            <!-- Bild aktivieren: <img src="bilder/haushalt.jpg" alt="Staatsfinanzen und Haushaltsplanung"> -->
+            <svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+          </div>
+          <div class="card-body">
+            <span class="card-cat">Wirtschaft</span>
+            <h3>Bundeshaushalt 2026</h3>
+            <p>Prioritäten, Sparansätze und Lücken einfach aufgeschlüsselt.</p>
+            <span class="card-more">Kurzübersicht →</span>
+          </div>
+        </button>
+
+        <!-- Karte 3 -->
+        <button type="button" class="topic-card" data-field="Sozial" data-cat="Sozial" data-title="Bezahlbarkeit im Alltag" data-text="Mieten, Strom, Einkaufen: Warum vieles teurer geworden ist und welche Faktoren im Alltag wirklich ins Gewicht fallen.">
+          <div class="card-pic pic-3">
+            <!-- Bild aktivieren: <img src="bilder/bezahlbarkeit.jpg" alt="Wohnen und Lebenshaltungskosten im Alltag"> -->
+            <svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+          </div>
+          <div class="card-body">
+            <span class="card-cat">Sozial</span>
+            <h3>Bezahlbarkeit im Alltag</h3>
+            <p>Wohnen, Energie und Preise: Was die realen Ursachen sind.</p>
+            <span class="card-more">Kurzübersicht →</span>
+          </div>
+        </button>
+
+        <!-- Karte 4 -->
+        <button type="button" class="topic-card" data-field="Natur" data-cat="Natur &amp; Energie" data-title="Stromnetz &amp; Leitungen" data-text="Wie steht es um unser Stromnetz, wo hakt es bei Leitungen und welche Projekte sind bereits genehmigt?">
+          <div class="card-pic pic-4">
+            <!-- Bild aktivieren: <img src="bilder/stromnetz.jpg" alt="Stromleitungen und Netzausbau"> -->
+            <svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+          </div>
+          <div class="card-body">
+            <span class="card-cat">Natur &amp; Energie</span>
+            <h3>Stromnetz &amp; Leitungen</h3>
+            <p>Belastung, Engpässe und bereits genehmigte Projekte.</p>
+            <span class="card-more">Kurzübersicht →</span>
+          </div>
+        </button>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. ALLE THEMENFELDER ZUM SELBST STÖBERN -->
+  <section class="fields-band" id="themenfelder">
+    <div class="wrap">
+      <div class="sec-top">
+        <div>
+          <h2>Alle Themenfelder</h2>
+          <p>Wähle ein Themenfeld aus, um passende Beiträge anzuzeigen.</p>
+        </div>
+      </div>
+
+      <div class="fields-grid">
+
+        <button type="button" class="field-card" data-select-field="Sozial">
+          <div class="field-icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          </div>
+          <div class="field-content">
+            <h3>Sozial</h3>
+            <p>Wohnen, Rente, Gesundheit, Arbeit und Lebenshaltungskosten.</p>
+            <span class="field-meta">Beiträge filtern →</span>
+          </div>
+        </button>
+
+        <button type="button" class="field-card" data-select-field="Wirtschaft">
+          <div class="field-icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+          </div>
+          <div class="field-content">
+            <h3>Wirtschaft</h3>
+            <p>Bundeshaushalt, Steuern, Infrastruktur und Wirtschaftsstandort.</p>
+            <span class="field-meta">Beiträge filtern →</span>
+          </div>
+        </button>
+
+        <button type="button" class="field-card" data-select-field="Staat">
+          <div class="field-icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="22" x2="21" y2="22"/><line x1="6" y1="18" x2="6" y2="11"/><line x1="10" y1="18" x2="10" y2="11"/><line x1="14" y1="18" x2="14" y2="11"/><line x1="18" y1="18" x2="18" y2="11"/><polygon points="12 2 20 7 4 7"/></svg>
+          </div>
+          <div class="field-content">
+            <h3>Staat</h3>
+            <p>Demokratie, Rechtsstaat, Verwaltung und Digitalisierung.</p>
+            <span class="field-meta">Themen-Info →</span>
+          </div>
+        </button>
+
+        <button type="button" class="field-card" data-select-field="Natur">
+          <div class="field-icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg>
+          </div>
+          <div class="field-content">
+            <h3>Natur</h3>
+            <p>Energie, Stromnetze, Klima, Umwelt und Verkehr.</p>
+            <span class="field-meta">Beiträge filtern →</span>
+          </div>
+        </button>
+
+        <button type="button" class="field-card" data-select-field="Migration">
+          <div class="field-icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
+          </div>
+          <div class="field-content">
+            <h3>Migration</h3>
+            <p>Zuwanderung, Integration in Arbeit und Bildung sowie Asyl.</p>
+            <span class="field-meta">Themen-Info →</span>
+          </div>
+        </button>
+
+        <button type="button" class="field-card" data-select-field="Ausland">
+          <div class="field-icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+          </div>
+          <div class="field-content">
+            <h3>Ausland</h3>
+            <p>Außenpolitik, Sicherheit, Europa und internationale Beziehungen.</p>
+            <span class="field-meta">Beiträge filtern →</span>
+          </div>
+        </button>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. SO FUNKTIONIERT'S -->
+  <section id="so-funktionierts">
+    <div class="wrap">
+      <div class="sec-top">
+        <div>
+          <h2>So funktioniert das Archiv</h2>
+          <p>Kurz gesagt: Fakten statt Lautstärke.</p>
+        </div>
+      </div>
+
+      <div class="promise-strip">
+        <div class="promise-item">
+          <span class="promise-num">01 · Fakten</span>
+          <h3>Quellen statt Bauchgefühl</h3>
+          <p>Jede Aussage soll mit nachprüfbaren Daten und Quellen belegt sein.</p>
+        </div>
+        <div class="promise-item">
+          <span class="promise-num">02 · Fairness</span>
+          <h3>Gegenargumente ernst nehmen</h3>
+          <p>Wichtige Einwände werden offen genannt und sachlich geprüft.</p>
+        </div>
+        <div class="promise-item">
+          <span class="promise-num">03 · Ehrlichkeit</span>
+          <h3>Fehler offen korrigieren</h3>
+          <p>Wenn etwas nicht stimmt oder sich ändert, wird es sichtbar angepasst.</p>
+        </div>
+      </div>
+    </div>
+  </section>
 
 </main>
 
 <footer>
-  <div class="wrap footer-grid">
-    <div>
-      <strong style="color: var(--ink);">Sachpolitik-Archiv</strong><br>
-      Dokumentation · Quellenverzeichnis · Offene Korrekturkultur
-    </div>
-    <div class="footer-nav">
-      <a href="#top">Nach oben ↑</a>
-      <a href="#methodik">Quellenstandard</a>
-      <span>Kontakt (in Vorbereitung)</span>
-      <span>Impressum (in Vorbereitung)</span>
-    </div>
+  <div class="wrap foot-row">
+    <div><strong>Sachpolitik-Archiv</strong> · Ideen, Fakten und Quellen zum Nachschlagen.</div>
+    <div>Stand: November 2026 · Projekt im Aufbau</div>
   </div>
 </footer>
 
-<!-- Modal für Dossier-Gliederung -->
-<dialog class="dossier-modal" id="dossierModal" aria-labelledby="modalTitle">
-  <div class="modal-head">
-    <span class="dossier-id" id="modalId">SPA-2026-00</span>
-    <span class="dossier-topic" id="modalCategory">Ressort</span>
-  </div>
-  <div class="modal-body">
-    <h3 id="modalTitle">Dossier-Titel</h3>
-    <p id="modalSummary">Zusammenfassung</p>
-    <div class="modal-checklist">
-      <strong>Geplante Struktur dieses Dossiers:</strong>
-      <ul>
-        <li>1. Kernaussage &amp; sachpolitischer Standpunkt</li>
-        <li>2. Datenlage &amp; verlinkte Primärquellen</li>
-        <li>3. Zentrale Gegenargumente &amp; Abwägung</li>
-        <li>4. Versions- und Korrekturprotokoll</li>
-      </ul>
-    </div>
-  </div>
-  <div class="modal-foot">
-    <button type="button" class="btn btn-primary" id="closeModal">Schließen</button>
-  </div>
+<dialog id="infoDialog">
+  <span class="tag" id="dlgCat" style="margin-bottom:4px;">Thema</span>
+  <h3 id="dlgTitle">Titel</h3>
+  <p id="dlgText">Text</p>
+  <p style="font-size:.84rem; color:var(--ink-muted);">Die vollständige Ausarbeitung mit Quellen und Gegenargumenten folgt in Kürze.</p>
+  <button type="button" class="btn btn-main" id="dlgClose">Verstanden</button>
 </dialog>
 
 <script>
-  // 1. Mobile Navigation
-  const menuToggle = document.getElementById('menuToggle');
-  const mainNav = document.getElementById('mainNav');
-  menuToggle.addEventListener('click', () => {
-    const open = mainNav.classList.toggle('open');
-    menuToggle.setAttribute('aria-expanded', open);
-  });
-  mainNav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
-    mainNav.classList.remove('open');
-    menuToggle.setAttribute('aria-expanded', 'false');
-  }));
+  const dlg = document.getElementById('infoDialog');
+  const topicCards = document.querySelectorAll('.topic-card');
+  const resetFilterBtn = document.getElementById('resetFilter');
+  const filterName = document.getElementById('filterName');
 
-  // 2. Filter- und Suchfunktion
-  const chips = document.querySelectorAll('.chip[data-filter]');
-  const dossierCards = document.querySelectorAll('.dossier-card');
-  const searchInput = document.getElementById('searchInput');
-  let activeCategory = 'Alle';
-
-  function applyFilters() {
-    const query = searchInput.value.trim().toLowerCase();
-    dossierCards.forEach(card => {
-      const catMatch = activeCategory === 'Alle' || card.dataset.category === activeCategory;
-      const textMatch = !query ||
-        card.dataset.title.toLowerCase().includes(query) ||
-        card.dataset.summary.toLowerCase().includes(query) ||
-        card.dataset.id.toLowerCase().includes(query);
-      card.classList.toggle('hidden', !(catMatch && textMatch));
-    });
-  }
-
-  chips.forEach(chip => {
-    chip.addEventListener('click', () => {
-      chips.forEach(c => c.classList.remove('active'));
-      chip.classList.add('active');
-      activeCategory = chip.dataset.filter;
-      applyFilters();
+  // Vorschau bei Klick auf aktuelle Themenkarte
+  topicCards.forEach(card => {
+    card.addEventListener('click', () => {
+      document.getElementById('dlgCat').textContent = card.dataset.cat;
+      document.getElementById('dlgTitle').textContent = card.dataset.title;
+      document.getElementById('dlgText').textContent = card.dataset.text;
+      dlg.showModal();
     });
   });
 
-  searchInput.addEventListener('input', applyFilters);
+  // Klick auf eines der 6 Themenfelder filtert oben oder zeigt Info
+  document.querySelectorAll('.field-card').forEach(fieldBtn => {
+    fieldBtn.addEventListener('click', () => {
+      const selected = fieldBtn.dataset.selectField;
+      let count = 0;
 
-  // Sprung-Filter aus der Ressort-Systematik
-  document.querySelectorAll('[data-jump-filter]').forEach(btn => {
-    btn.addEventListener('click', () => {
-      const targetCat = btn.dataset.jumpFilter;
-      chips.forEach(c => {
-        c.classList.toggle('active', c.dataset.filter === targetCat);
+      topicCards.forEach(c => {
+        const match = c.dataset.field === selected;
+        c.classList.toggle('hidden', !match);
+        if (match) count++;
       });
-      activeCategory = targetCat;
-      searchInput.value = '';
-      applyFilters();
-      document.getElementById('dossiers').scrollIntoView({ behavior: 'smooth' });
+
+      if (count > 0) {
+        filterName.textContent = `Thema: ${selected}`;
+        resetFilterBtn.classList.add('active');
+        document.getElementById('aktuell').scrollIntoView({ behavior: 'smooth' });
+      } else {
+        topicCards.forEach(c => c.classList.remove('hidden'));
+        resetFilterBtn.classList.remove('active');
+        document.getElementById('dlgCat').textContent = selected;
+        document.getElementById('dlgTitle').textContent = `Themenfeld „${selected}“`;
+        document.getElementById('dlgText').textContent = 'Für dieses Themenfeld werden die ersten Beiträge gerade vorbereitet und mit Quellen belegt.';
+        dlg.showModal();
+      }
     });
   });
 
-  // 3. Vorschau-Modal
-  const modal = document.getElementById('dossierModal');
-  dossierCards.forEach(card => {
-    card.querySelector('.dossier-action').addEventListener('click', () => {
-      document.getElementById('modalId').textContent = `Archiv-Signatur: ${card.dataset.id}`;
-      document.getElementById('modalCategory').textContent = card.dataset.category;
-      document.getElementById('modalTitle').textContent = card.dataset.title;
-      document.getElementById('modalSummary').textContent = card.dataset.summary;
-      modal.showModal();
-    });
+  resetFilterBtn.addEventListener('click', () => {
+    topicCards.forEach(c => c.classList.remove('hidden'));
+    resetFilterBtn.classList.remove('active');
   });
-  document.getElementById('closeModal').addEventListener('click', () => modal.close());
-  modal.addEventListener('click', e => { if (e.target === modal) modal.close(); });
+
+  document.getElementById('dlgClose').addEventListener('click', () => dlg.close());
+  dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
 </script>
 
 </body>
